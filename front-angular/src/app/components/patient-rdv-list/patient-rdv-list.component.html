@@ -1,0 +1,294 @@
+<div class="patient-rdv-list">
+  <div class="page-header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-content">
+      <h1>Mes rendez-vous</h1>
+      <p class="subtitle">Consultez tous vos rendez-vous médicaux</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="createNewRdv()">
+      <mat-icon>add</mat-icon>
+      Nouveau rendez-vous
+    </button>
+  </div>
+
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Chargement de vos rendez-vous...</p>
+    </div>
+  } @else {
+    <mat-card class="tabs-card">
+      <mat-tab-group animationDuration="300ms">
+        <!-- Tous les RDV -->
+        <mat-tab label="Tous" [labelClass]="'tab-label'">
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">calendar_month</mat-icon>
+            Tous ({{ allRdv.length }})
+          </ng-template>
+          <div class="tab-content">
+            @if (allRdv.length === 0) {
+              <div class="empty-state">
+                <mat-icon>event_busy</mat-icon>
+                <h3>Aucun rendez-vous</h3>
+                <p>Vous n'avez pas encore de rendez-vous</p>
+                <button mat-raised-button color="primary" (click)="createNewRdv()">
+                  <mat-icon>add</mat-icon>
+                  Prendre un rendez-vous
+                </button>
+              </div>
+            } @else {
+              <table mat-table [dataSource]="allRdv" class="rdv-table">
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef>Date</th>
+                  <td mat-cell *matCellDef="let rdv">{{ rdv.date_rdv | date:'dd/MM/yyyy HH:mm' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="medecin">
+                  <th mat-header-cell *matHeaderCellDef>Médecin</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="medecin-info">
+                      <strong>Dr {{ rdv.medecin_nom }} {{ rdv.medecin_prenom }}</strong>
+                      <small>{{ rdv.medecin_specialite }}</small>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                  <th mat-header-cell *matHeaderCellDef>Type</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="type-cell">
+                      <mat-icon class="type-icon">{{ getTypeVisiteIcon(rdv.type_visite) }}</mat-icon>
+                      {{ getTypeVisiteLabel(rdv.type_visite) }}
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="statut">
+                  <th mat-header-cell *matHeaderCellDef>Statut</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <mat-chip [color]="getStatutColor(rdv.statut)">
+                      {{ rdv.statut }}
+                    </mat-chip>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <button mat-icon-button (click)="viewDetails(rdv.id)" matTooltip="Voir les détails">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+              </table>
+            }
+          </div>
+        </mat-tab>
+
+        <!-- RDV Planifiés -->
+        <mat-tab label="Planifiés">
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">event_available</mat-icon>
+            Planifiés ({{ planifiedRdv.length }})
+          </ng-template>
+          <div class="tab-content">
+            @if (planifiedRdv.length === 0) {
+              <div class="empty-state">
+                <mat-icon>event_busy</mat-icon>
+                <h3>Aucun rendez-vous planifié</h3>
+                <p>Prenez rendez-vous avec un médecin</p>
+                <button mat-raised-button color="primary" (click)="createNewRdv()">
+                  <mat-icon>add</mat-icon>
+                  Prendre un rendez-vous
+                </button>
+              </div>
+            } @else {
+              <table mat-table [dataSource]="planifiedRdv" class="rdv-table">
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef>Date</th>
+                  <td mat-cell *matCellDef="let rdv">{{ rdv.date_rdv | date:'dd/MM/yyyy HH:mm' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="medecin">
+                  <th mat-header-cell *matHeaderCellDef>Médecin</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="medecin-info">
+                      <strong>Dr {{ rdv.medecin_nom }} {{ rdv.medecin_prenom }}</strong>
+                      <small>{{ rdv.medecin_specialite }}</small>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                  <th mat-header-cell *matHeaderCellDef>Type</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="type-cell">
+                      <mat-icon class="type-icon">{{ getTypeVisiteIcon(rdv.type_visite) }}</mat-icon>
+                      {{ getTypeVisiteLabel(rdv.type_visite) }}
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="statut">
+                  <th mat-header-cell *matHeaderCellDef>Statut</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <mat-chip [color]="getStatutColor(rdv.statut)">
+                      {{ rdv.statut }}
+                    </mat-chip>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <button mat-icon-button (click)="viewDetails(rdv.id)" matTooltip="Voir les détails">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+              </table>
+            }
+          </div>
+        </mat-tab>
+
+        <!-- RDV Terminés -->
+        <mat-tab label="Terminés">
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">check_circle</mat-icon>
+            Terminés ({{ completedRdv.length }})
+          </ng-template>
+          <div class="tab-content">
+            @if (completedRdv.length === 0) {
+              <div class="empty-state">
+                <mat-icon>event_busy</mat-icon>
+                <h3>Aucun rendez-vous terminé</h3>
+                <p>Vos rendez-vous terminés apparaîtront ici</p>
+              </div>
+            } @else {
+              <table mat-table [dataSource]="completedRdv" class="rdv-table">
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef>Date</th>
+                  <td mat-cell *matCellDef="let rdv">{{ rdv.date_rdv | date:'dd/MM/yyyy HH:mm' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="medecin">
+                  <th mat-header-cell *matHeaderCellDef>Médecin</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="medecin-info">
+                      <strong>Dr {{ rdv.medecin_nom }} {{ rdv.medecin_prenom }}</strong>
+                      <small>{{ rdv.medecin_specialite }}</small>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                  <th mat-header-cell *matHeaderCellDef>Type</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="type-cell">
+                      <mat-icon class="type-icon">{{ getTypeVisiteIcon(rdv.type_visite) }}</mat-icon>
+                      {{ getTypeVisiteLabel(rdv.type_visite) }}
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="statut">
+                  <th mat-header-cell *matHeaderCellDef>Statut</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <mat-chip [color]="getStatutColor(rdv.statut)">
+                      {{ rdv.statut }}
+                    </mat-chip>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <button mat-icon-button (click)="viewDetails(rdv.id)" matTooltip="Voir les détails">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+              </table>
+            }
+          </div>
+        </mat-tab>
+
+        <!-- RDV Annulés -->
+        <mat-tab label="Annulés">
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">cancel</mat-icon>
+            Annulés ({{ cancelledRdv.length }})
+          </ng-template>
+          <div class="tab-content">
+            @if (cancelledRdv.length === 0) {
+              <div class="empty-state">
+                <mat-icon>event_busy</mat-icon>
+                <h3>Aucun rendez-vous annulé</h3>
+                <p>Vos rendez-vous annulés apparaîtront ici</p>
+              </div>
+            } @else {
+              <table mat-table [dataSource]="cancelledRdv" class="rdv-table">
+                <ng-container matColumnDef="date">
+                  <th mat-header-cell *matHeaderCellDef>Date</th>
+                  <td mat-cell *matCellDef="let rdv">{{ rdv.date_rdv | date:'dd/MM/yyyy HH:mm' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="medecin">
+                  <th mat-header-cell *matHeaderCellDef>Médecin</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="medecin-info">
+                      <strong>Dr {{ rdv.medecin_nom }} {{ rdv.medecin_prenom }}</strong>
+                      <small>{{ rdv.medecin_specialite }}</small>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                  <th mat-header-cell *matHeaderCellDef>Type</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <div class="type-cell">
+                      <mat-icon class="type-icon">{{ getTypeVisiteIcon(rdv.type_visite) }}</mat-icon>
+                      {{ getTypeVisiteLabel(rdv.type_visite) }}
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="statut">
+                  <th mat-header-cell *matHeaderCellDef>Statut</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <mat-chip [color]="getStatutColor(rdv.statut)">
+                      {{ rdv.statut }}
+                    </mat-chip>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let rdv">
+                    <button mat-icon-button (click)="viewDetails(rdv.id)" matTooltip="Voir les détails">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+              </table>
+            }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  }
+</div>

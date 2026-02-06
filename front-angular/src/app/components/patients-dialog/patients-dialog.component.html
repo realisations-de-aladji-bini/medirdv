@@ -1,0 +1,57 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>
+      <mat-icon class="header-icon">people</mat-icon>
+      Liste des patients
+    </h2>
+    <button mat-icon-button (click)="close()" class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <mat-dialog-content class="dialog-content">
+    <mat-list>
+      <mat-list-item *ngFor="let patient of data.patients; let last = last" class="patient-item">
+        <div class="patient-info">
+          <div class="patient-avatar">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="patient-details">
+            <h3 class="patient-name">{{ patient.prenom }} {{ patient.nom }}</h3>
+            <div class="patient-meta">
+              <span class="meta-item">
+                <mat-icon>email</mat-icon>
+                {{ patient.email }}
+              </span>
+              <span class="meta-item" *ngIf="patient.telephone">
+                <mat-icon>phone</mat-icon>
+                {{ patient.telephone }}
+              </span>
+              <span class="meta-item" *ngIf="patient.date_naissance">
+                <mat-icon>cake</mat-icon>
+                {{ getAge(patient.date_naissance) }} ans
+              </span>
+            </div>
+          </div>
+        </div>
+        <mat-divider *ngIf="!last"></mat-divider>
+      </mat-list-item>
+    </mat-list>
+
+    <div *ngIf="data.patients.length === 0" class="no-data">
+      <mat-icon class="no-data-icon">info</mat-icon>
+      <p>Aucun patient enregistré</p>
+    </div>
+  </mat-dialog-content>
+
+  <mat-divider></mat-divider>
+
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" (click)="close()">
+      <mat-icon>check</mat-icon>
+      Fermer
+    </button>
+  </mat-dialog-actions>
+</div>

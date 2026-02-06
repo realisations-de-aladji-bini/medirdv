@@ -1,0 +1,31 @@
+# Fichiers d'environnement
+.env
+.env.local
+.env.production
+
+# Node modules
+/node_modules
+
+# Fichiers de build
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Fichiers temporaires
+tmp/
+temp/

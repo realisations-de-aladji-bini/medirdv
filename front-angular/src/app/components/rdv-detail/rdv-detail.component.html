@@ -1,0 +1,122 @@
+<div class="detail-container">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!loading && rdv">
+    <!-- Header -->
+    <div class="page-header">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1 class="page-title">
+        <mat-icon class="title-icon">event</mat-icon>
+        Détails du rendez-vous #{{ rdv.id }}
+      </h1>
+      <div class="header-spacer"></div>
+      <mat-chip [ngClass]="getStatutClass(rdv.statut)" class="statut-chip-large">
+        {{ getStatutLabel(rdv.statut) }}
+      </mat-chip>
+    </div>
+
+    <!-- Main info card -->
+    <mat-card class="main-info-card">
+      <mat-card-content>
+        <div class="info-grid">
+          <!-- Date & Heure -->
+          <div class="info-section">
+            <div class="info-icon-container blue">
+              <mat-icon class="info-icon">event</mat-icon>
+            </div>
+            <div class="info-content">
+              <p class="info-label">Date & Heure</p>
+              <p class="info-value">{{ rdv.date_rdv | date:'EEEE dd MMMM yyyy' }}</p>
+              <p class="info-subvalue">{{ rdv.date_rdv | date:'HH:mm' }}</p>
+            </div>
+          </div>
+
+          <!-- Type -->
+          <div class="info-section">
+            <div class="info-icon-container purple">
+              <mat-icon class="info-icon">{{ getTypeIcon(rdv.type_visite) }}</mat-icon>
+            </div>
+            <div class="info-content">
+              <p class="info-label">Type de visite</p>
+              <p class="info-value">{{ getTypeLabel(rdv.type_visite) }}</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Patient card -->
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="card-icon">person</mat-icon>
+          Informations patient
+        </mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content>
+        <div class="detail-row">
+          <span class="detail-label">Nom complet :</span>
+          <span class="detail-value">{{ rdv.patient_prenom }} {{ rdv.patient_nom }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email :</span>
+          <span class="detail-value">{{ rdv.patient_email }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Medecin card -->
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="card-icon">medical_services</mat-icon>
+          Professionnel de santé
+        </mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content>
+        <div class="detail-row">
+          <span class="detail-label">Médecin :</span>
+          <span class="detail-value">Dr {{ rdv.medecin_nom }} {{ rdv.medecin_prenom }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Spécialité :</span>
+          <span class="detail-value">{{ rdv.medecin_specialite }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Notes card -->
+    <mat-card class="detail-card" *ngIf="rdv.notes">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="card-icon">notes</mat-icon>
+          Notes
+        </mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content>
+        <p class="notes-content">{{ rdv.notes }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Actions -->
+    <div class="actions-container">
+      <button mat-raised-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Retour à la liste
+      </button>
+      <button mat-raised-button color="primary" (click)="openEditDialog()">
+        <mat-icon>edit</mat-icon>
+        Modifier
+      </button>
+    </div>
+  </div>
+</div>

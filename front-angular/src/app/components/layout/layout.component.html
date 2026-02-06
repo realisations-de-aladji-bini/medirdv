@@ -1,0 +1,63 @@
+<div class="app-container">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <button mat-icon-button (click)="drawer.toggle()" class="menu-button">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="app-title">
+      <mat-icon class="app-icon">local_hospital</mat-icon>
+      MediRDV
+    </span>
+    <span class="spacer"></span>
+    <span class="subtitle">Gestion des rendez-vous médicaux</span>
+
+    @if (currentUser) {
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <div class="user-info">
+          <p class="user-email">{{ currentUser.email }}</p>
+          <p class="user-role">{{ currentUser.role }}</p>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Déconnexion</span>
+        </button>
+      </mat-menu>
+    }
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer mode="side" opened class="sidenav">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Tableau de bord</span>
+        </a>
+        <a mat-list-item routerLink="/rendez-vous" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>event</mat-icon>
+          <span matListItemTitle>Rendez-vous</span>
+        </a>
+        <a mat-list-item routerLink="/rendez-vous/nouveau" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>add_circle</mat-icon>
+          <span matListItemTitle>Nouveau RDV</span>
+        </a>
+
+        <mat-divider class="nav-divider"></mat-divider>
+
+        <div class="nav-footer">
+          <p class="footer-text">
+            <mat-icon class="footer-icon">info</mat-icon>
+            MediRDV v2.1.0
+          </p>
+          <p class="footer-subtext">Développé par Aladji BINI avec Angular 18</p>
+        </div>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

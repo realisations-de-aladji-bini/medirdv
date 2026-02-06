@@ -1,0 +1,178 @@
+.dialog-container {
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, rgba(0, 70, 218, 0.05), rgba(0, 70, 218, 0.1));
+}
+
+.dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: rgb(0, 70, 218);
+  font-weight: 600;
+}
+
+.header-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  color: rgb(0, 70, 218);
+}
+
+.close-button {
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.close-button:hover {
+  background-color: rgba(0, 70, 218, 0.1);
+  color: rgb(0, 70, 218);
+  transform: rotate(90deg);
+}
+
+.dialog-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 !important;
+}
+
+.patient-item {
+  padding: 20px 24px !important;
+  min-height: auto !important;
+  height: auto !important;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.patient-item:hover {
+  background-color: rgba(0, 70, 218, 0.04);
+  border-left-color: rgb(0, 70, 218);
+}
+
+.patient-info {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+}
+
+.patient-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 70, 218, 0.1), rgba(0, 70, 218, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.patient-avatar mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: rgb(0, 70, 218);
+}
+
+.patient-details {
+  flex: 1;
+}
+
+.patient-name {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.patient-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.meta-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: rgb(0, 70, 218);
+}
+
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #999;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  color: #ccc;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  background-color: #fafafa;
+}
+
+mat-dialog-actions button {
+  min-width: 120px;
+}
+
+/* Scrollbar personnalisée */
+.dialog-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dialog-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.dialog-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 70, 218, 0.3);
+  border-radius: 4px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 70, 218, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .patient-meta {
+    font-size: 0.85rem;
+  }
+
+  .patient-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .patient-avatar mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}

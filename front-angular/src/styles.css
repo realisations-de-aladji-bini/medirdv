@@ -1,0 +1,379 @@
+/* Thème Material avec couleur Padoa */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Variables CSS globales Padoa */
+:root {
+  --padoa-primary: rgb(0, 70, 218);
+  --padoa-primary-light: rgba(0, 70, 218, 0.1);
+  --padoa-primary-dark: rgb(0, 50, 160);
+  --padoa-accent: rgb(0, 200, 150);
+
+  /* Override Material Design avec couleur Padoa */
+  --mdc-theme-primary: rgb(0, 70, 218);
+  --mdc-theme-on-primary: white;
+  --mat-toolbar-container-background-color: rgb(0, 70, 218);
+  --mdc-filled-button-container-color: rgb(0, 70, 218);
+  --mdc-protected-button-container-color: rgb(0, 70, 218);
+}
+
+/* Override spécifique Material avec couleur Padoa */
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: rgb(0, 70, 218);
+  --mdc-protected-button-label-text-color: white;
+}
+
+.mat-toolbar.mat-primary {
+  background: rgb(0, 70, 218) !important;
+  color: white !important;
+}
+
+.mat-mdc-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: rgb(0, 70, 218);
+}
+
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #fafafa;
+}
+
+/* Animations globales */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Application des animations */
+.mat-mdc-card {
+  animation: fadeIn 0.4s ease-out;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible !important;
+}
+
+.mat-mdc-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 70, 218, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+/* Boutons avec animations et couleur Padoa */
+.mat-mdc-raised-button,
+.mat-mdc-button,
+.mat-mdc-outlined-button {
+  border-radius: 8px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 500 !important;
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+  background-color: rgb(0, 70, 218) !important;
+  color: white !important;
+}
+
+.mat-mdc-raised-button:hover:not([disabled]),
+.mat-mdc-unelevated-button:hover:not([disabled]) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 70, 218, 0.3) !important;
+}
+
+.mat-mdc-raised-button:active:not([disabled]) {
+  transform: translateY(0);
+}
+
+/* Bouton accent */
+.mat-mdc-raised-button.mat-accent {
+  background-color: rgb(0, 200, 150) !important;
+  color: white !important;
+}
+
+/* Icon buttons */
+.mat-mdc-icon-button.mat-primary {
+  color: rgb(0, 70, 218) !important;
+}
+
+/* Toolbar avec couleur Padoa */
+.mat-toolbar {
+  box-shadow: 0 2px 12px rgba(0, 70, 218, 0.1) !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.mat-toolbar.mat-primary {
+  background: linear-gradient(135deg, rgb(0, 70, 218), rgb(0, 90, 255)) !important;
+}
+
+/* Form fields avec couleur Padoa */
+.mat-mdc-form-field.mat-focused .mat-mdc-notch-piece {
+  border-color: rgb(0, 70, 218) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: rgb(0, 70, 218) !important;
+}
+
+/* Select */
+.mat-primary .mat-pseudo-checkbox-checked,
+.mat-primary .mat-pseudo-checkbox-indeterminate {
+  background: rgb(0, 70, 218) !important;
+}
+
+.mat-mdc-option.mat-mdc-option-active {
+  background: rgba(0, 70, 218, 0.1) !important;
+}
+
+.mat-mdc-option:hover:not(.mat-mdc-option-disabled) {
+  background: rgba(0, 70, 218, 0.08) !important;
+}
+
+/* Chips avec couleur Padoa */
+.mat-mdc-chip {
+  transition: all 0.3s ease !important;
+}
+
+.mat-mdc-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mat-mdc-chip.mat-primary {
+  background-color: rgba(0, 70, 218, 0.15) !important;
+  color: rgb(0, 70, 218) !important;
+}
+
+/* Datepicker */
+.mat-datepicker-toggle-active {
+  color: rgb(0, 70, 218) !important;
+}
+
+.mat-calendar-body-selected {
+  background-color: rgb(0, 70, 218) !important;
+  color: white !important;
+}
+
+.mat-calendar-body-cell:hover .mat-calendar-body-cell-content {
+  background-color: rgba(0, 70, 218, 0.2) !important;
+}
+
+/* Progress spinner */
+.mat-mdc-progress-spinner circle {
+  stroke: rgb(0, 70, 218) !important;
+}
+
+/* Table rows */
+.mat-mdc-table .mat-mdc-row:hover {
+  background-color: rgba(0, 70, 218, 0.04) !important;
+}
+
+/* Icons avec rotation au hover */
+.mat-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover .mat-icon {
+  transform: scale(1.1);
+}
+
+/* Snackbar personnalisés */
+.success-snackbar {
+  --mdc-snackbar-container-color: #00c896 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.success-snackbar .mat-mdc-snack-bar-label {
+  font-weight: 500;
+  color: white !important;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.error-snackbar .mat-mdc-snack-bar-label {
+  color: white !important;
+}
+
+/* Navigation active avec couleur Padoa */
+.mat-mdc-list-item.active-link {
+  background-color: rgba(0, 70, 218, 0.1) !important;
+  color: rgb(0, 70, 218) !important;
+  border-left: 3px solid rgb(0, 70, 218) !important;
+  font-weight: 500 !important;
+}
+
+.mat-mdc-list-item.active-link .mat-icon {
+  color: rgb(0, 70, 218) !important;
+}
+
+.mat-mdc-list-item:hover:not(.active-link) {
+  background-color: rgba(0, 70, 218, 0.05) !important;
+}
+
+/* Dividers */
+.mat-divider {
+  border-top-color: rgba(0, 70, 218, 0.1) !important;
+}
+
+/* Links */
+a {
+  color: rgb(0, 70, 218);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: rgb(0, 50, 160);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(0, 70, 218, 0.3);
+  color: white;
+}
+
+/* Focus visible pour accessibilité */
+*:focus-visible {
+  outline: 2px solid rgb(0, 70, 218);
+  outline-offset: 2px;
+}
+
+/* Scrollbar personnalisée avec couleur Padoa */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 70, 218, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 70, 218, 0.6);
+}
+
+/* Scrollbar Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 70, 218, 0.3) #f1f1f1;
+}
+
+/* Utilitaires */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+/* Correction hauteur viewport pour éviter les éléments cachés */
+.main-content {
+  min-height: calc(100vh - 64px);
+  padding-bottom: 80px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding-bottom: 100px !important;
+  }
+}

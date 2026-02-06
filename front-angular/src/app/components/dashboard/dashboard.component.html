@@ -1,0 +1,124 @@
+<div class="dashboard-container">
+  <h1 class="page-title">
+    <mat-icon class="title-icon">dashboard</mat-icon>
+    Tableau de bord
+  </h1>
+
+  <!-- Stats Cards CLIQUABLES -->
+<div class="stats-grid" *ngIf="stats; else loading">
+
+  <!-- Total Rendez-vous - CLIQUABLE -->
+  <mat-card class="stat-card card-primary clickable" (click)="navigateToAllRdv()">
+    <mat-card-content>
+      <div class="stat-content">
+        <div class="stat-icon-container blue">
+          <mat-icon class="stat-icon">event</mat-icon>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Total Rendez-vous</p>
+          <p class="stat-value">{{ stats.total_rdv }}</p>
+        </div>
+        <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Planifiés - CLIQUABLE -->
+  <mat-card class="stat-card card-success clickable" (click)="navigateToPlanifies()">
+    <mat-card-content>
+      <div class="stat-content">
+        <div class="stat-icon-container green">
+          <mat-icon class="stat-icon">schedule</mat-icon>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Planifiés</p>
+          <p class="stat-value">{{ stats.rdv_planifies }}</p>
+        </div>
+        <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Terminés - CLIQUABLE -->
+  <mat-card class="stat-card card-info clickable" (click)="navigateToTermines()">
+    <mat-card-content>
+      <div class="stat-content">
+        <div class="stat-icon-container purple">
+          <mat-icon class="stat-icon">check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Terminés</p>
+          <p class="stat-value">{{ stats.rdv_termines }}</p>
+        </div>
+        <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Patients - CLIQUABLE -->
+  <mat-card class="stat-card card-warning clickable" (click)="showPatients()">
+    <mat-card-content>
+      <div class="stat-content">
+        <div class="stat-icon-container orange">
+          <mat-icon class="stat-icon">people</mat-icon>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Patients</p>
+          <p class="stat-value">{{ stats.total_patients }}</p>
+        </div>
+        <mat-icon class="arrow-icon">visibility</mat-icon>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+  <!-- Prochains RDV -->
+  <mat-card class="upcoming-rdv-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="section-icon">upcoming</mat-icon>
+        Prochains rendez-vous
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="upcomingRdv && upcomingRdv.length > 0; else noRdv">
+        <div class="rdv-item" *ngFor="let rdv of upcomingRdv">
+          <div class="rdv-date">
+            <mat-icon>event</mat-icon>
+            {{ rdv.date_rdv | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+          <div class="rdv-info">
+            <p class="rdv-patient">{{ rdv.patient_prenom }} {{ rdv.patient_nom }}</p>
+            <p class="rdv-details">
+              Dr {{ rdv.medecin_nom }} - {{ rdv.type_visite }}
+            </p>
+          </div>
+          <button mat-button color="primary" [routerLink]="['/rendez-vous', rdv.id]">
+            Voir
+          </button>
+        </div>
+      </div>
+      <ng-template #noRdv>
+        <p class="no-data">Aucun rendez-vous à venir</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Actions rapides -->
+  <div class="quick-actions">
+    <button mat-raised-button color="primary" routerLink="/rendez-vous/nouveau">
+      <mat-icon>add</mat-icon>
+      Nouveau rendez-vous
+    </button>
+    <button mat-raised-button color="accent" routerLink="/rendez-vous">
+      <mat-icon>list</mat-icon>
+      Voir tous les RDV
+    </button>
+  </div>
+
+  <ng-template #loading>
+    <div class="loading-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  </ng-template>
+</div>

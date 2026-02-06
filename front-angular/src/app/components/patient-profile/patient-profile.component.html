@@ -1,0 +1,139 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Mon Profil</h1>
+  </div>
+
+  @if (loading && !patientInfo) {
+    <div class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Chargement du profil...</p>
+    </div>
+  } @else {
+    <div class="profile-content">
+      <!-- Carte avatar et infos principales -->
+      <mat-card class="avatar-card">
+        <div class="avatar-section">
+          <div class="avatar-large">
+            <span class="avatar-initials">{{ getInitials() }}</span>
+          </div>
+          <div class="user-info">
+            <h2>{{ patientInfo?.prenom }} {{ patientInfo?.nom }}</h2>
+            <p class="user-role">
+              <mat-icon>person</mat-icon>
+              Patient
+            </p>
+            <p class="user-email">
+              <mat-icon>email</mat-icon>
+              {{ patientInfo?.email }}
+            </p>
+          </div>
+        </div>
+      </mat-card>
+
+      <!-- Formulaire d'édition -->
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>edit</mat-icon>
+            Informations personnelles
+          </mat-card-title>
+          <div class="header-actions">
+            @if (!editMode) {
+              <button mat-raised-button color="primary" (click)="toggleEditMode()">
+                <mat-icon>edit</mat-icon>
+                Modifier
+              </button>
+            }
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="profileForm" class="profile-form">
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Nom</mat-label>
+                <input matInput formControlName="nom" readonly>
+                <mat-icon matSuffix>badge</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Prénom</mat-label>
+                <input matInput formControlName="prenom" readonly>
+                <mat-icon matSuffix>badge</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="form-field-full">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" readonly>
+              <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-divider class="section-divider"></mat-divider>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Téléphone</mat-label>
+                <input matInput formControlName="telephone" placeholder="0612345678">
+                <mat-icon matSuffix>phone</mat-icon>
+                @if (profileForm.get('telephone')?.hasError('pattern')) {
+                  <mat-error>Format invalide (10 chiffres)</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Date de naissance</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="date_naissance">
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            @if (editMode) {
+              <div class="form-actions">
+                <button mat-button (click)="toggleEditMode()" [disabled]="loading">
+                  Annuler
+                </button>
+                <button mat-raised-button color="primary" (click)="saveProfile()" [disabled]="!profileForm.valid || loading">
+                  <mat-icon>save</mat-icon>
+                  Enregistrer
+                </button>
+              </div>
+            }
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Statistiques du compte -->
+      <mat-card class="stats-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>analytics</mat-icon>
+            Statistiques du compte
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <mat-icon class="stat-icon">event</mat-icon>
+              <div class="stat-details">
+                <h3>Membre depuis</h3>
+                <p>{{ patientInfo?.created_at | date:'MMMM yyyy':'':'fr-FR' }}</p>
+              </div>
+            </div>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">person</mat-icon>
+              <div class="stat-details">
+                <h3>Identifiant</h3>
+                <p>#{{ patientInfo?.id }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

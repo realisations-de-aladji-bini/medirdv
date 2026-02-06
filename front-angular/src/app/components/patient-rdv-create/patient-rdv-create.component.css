@@ -1,0 +1,50 @@
+.rdv-create-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+mat-card {
+  mat-card-header {
+    margin-bottom: 30px;
+
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.date-time-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+
+  .date-field {
+    flex: 2;
+  }
+
+  .time-field {
+    flex: 1;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+
+  button[type="submit"] {
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+}

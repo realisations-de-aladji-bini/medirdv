@@ -1,0 +1,126 @@
+.dialog-container {
+  min-width: 500px;
+  max-width: 600px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(0, 70, 218, 0.05), rgba(0, 70, 218, 0.1));
+  border-bottom: 2px solid rgb(0, 70, 218);
+}
+
+.dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: rgb(0, 70, 218);
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.header-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  color: rgb(0, 70, 218);
+}
+
+.close-button {
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.close-button:hover:not([disabled]) {
+  background-color: rgba(0, 70, 218, 0.1);
+  color: rgb(0, 70, 218);
+  transform: rotate(90deg);
+}
+
+.dialog-content {
+  padding: 24px !important;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  gap: 16px;
+  color: #666;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.date-time-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.date-field, .time-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  background-color: #fafafa;
+  border-top: 1px solid #e0e0e0;
+}
+
+mat-dialog-actions button {
+  min-width: 120px;
+}
+
+/* Form field icons */
+.mat-mdc-form-field mat-icon {
+  color: rgb(0, 70, 218);
+}
+
+/* Scrollbar */
+.dialog-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dialog-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.dialog-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 70, 218, 0.3);
+  border-radius: 4px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 70, 218, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dialog-container {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .date-time-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-header h2 {
+    font-size: 1.1rem;
+  }
+}

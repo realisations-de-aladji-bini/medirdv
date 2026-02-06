@@ -1,0 +1,84 @@
+<div class="rdv-create-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>event_available</mat-icon>
+        Prendre un rendez-vous
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="rdvForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Médecin</mat-label>
+          <mat-select formControlName="medecin_id">
+            @for (medecin of medecins; track medecin.id) {
+              <mat-option [value]="medecin.id">
+                Dr {{ medecin.nom }} {{ medecin.prenom }}
+                @if (medecin.specialite) {
+                  - {{ medecin.specialite }}
+                }
+              </mat-option>
+            }
+          </mat-select>
+          @if (rdvForm.get('medecin_id')?.hasError('required') && rdvForm.get('medecin_id')?.touched) {
+            <mat-error>Le médecin est requis</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="date-time-row">
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date_rdv" [min]="minDate">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (rdvForm.get('date_rdv')?.hasError('required') && rdvForm.get('date_rdv')?.touched) {
+              <mat-error>La date est requise</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="time-field">
+            <mat-label>Heure</mat-label>
+            <input matInput type="time" formControlName="time">
+            @if (rdvForm.get('time')?.hasError('required') && rdvForm.get('time')?.touched) {
+              <mat-error>L'heure est requise</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Type de visite</mat-label>
+          <mat-select formControlName="type_visite">
+            <mat-option value="consultation">Consultation</mat-option>
+            <mat-option value="prevention">Prévention</mat-option>
+            <mat-option value="suivi">Suivi</mat-option>
+          </mat-select>
+          @if (rdvForm.get('type_visite')?.hasError('required') && rdvForm.get('type_visite')?.touched) {
+            <mat-error>Le type de visite est requis</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notes (optionnel)</mat-label>
+          <textarea matInput formControlName="notes" rows="4" 
+                    placeholder="Motif de la consultation, symptômes, etc."></textarea>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">
+            Annuler
+          </button>
+          <button mat-raised-button color="primary" type="submit" 
+                  [disabled]="rdvForm.invalid || loading">
+            @if (loading) {
+              Création en cours...
+            } @else {
+              <mat-icon>check</mat-icon>
+              Confirmer le rendez-vous
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

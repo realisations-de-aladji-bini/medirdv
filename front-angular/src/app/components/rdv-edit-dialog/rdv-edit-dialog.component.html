@@ -1,0 +1,142 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>
+      <mat-icon class="header-icon">edit</mat-icon>
+      Modifier le rendez-vous #{{ data.rdv.id }}
+    </h2>
+    <button mat-icon-button (click)="onCancel()" class="close-button" [disabled]="loading">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+    <div *ngIf="loadingData" class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Chargement des données...</p>
+    </div>
+
+    <form [formGroup]="editForm" (ngSubmit)="onSubmit()" *ngIf="!loadingData">
+
+      <!-- Patient -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Patient</mat-label>
+        <mat-select formControlName="patient_id" required>
+          <mat-option *ngFor="let patient of patients" [value]="patient.id">
+            {{ patient.prenom }} {{ patient.nom }}
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>person</mat-icon>
+        <mat-error *ngIf="editForm.get('patient_id')?.hasError('required')">
+          Patient requis
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Médecin -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Médecin</mat-label>
+        <mat-select formControlName="medecin_id" required>
+          <mat-option *ngFor="let medecin of medecins" [value]="medecin.id">
+            Dr {{ medecin.nom }} - {{ medecin.specialite }}
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>medical_services</mat-icon>
+        <mat-error *ngIf="editForm.get('medecin_id')?.hasError('required')">
+          Médecin requis
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Date et Heure -->
+      <div class="date-time-row">
+        <mat-form-field appearance="outline" class="date-field">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="date"
+                 [min]="minDate" required>
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="editForm.get('date')?.hasError('required')">
+            Date requise
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="time-field">
+          <mat-label>Heure (HH:MM)</mat-label>
+          <input matInput formControlName="heure" placeholder="14:30" required>
+          <mat-icon matPrefix>schedule</mat-icon>
+          <mat-error *ngIf="editForm.get('heure')?.hasError('required')">
+            Heure requise
+          </mat-error>
+          <mat-error *ngIf="editForm.get('heure')?.hasError('pattern')">
+            Format: HH:MM
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Type de visite -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Type de visite</mat-label>
+        <mat-select formControlName="type_visite" required>
+          <mat-option value="consultation">
+            <mat-icon>medical_services</mat-icon>
+            Consultation
+          </mat-option>
+          <mat-option value="prevention">
+            <mat-icon>health_and_safety</mat-icon>
+            Prévention
+          </mat-option>
+          <mat-option value="suivi">
+            <mat-icon>assignment</mat-icon>
+            Suivi
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>category</mat-icon>
+        <mat-error *ngIf="editForm.get('type_visite')?.hasError('required')">
+          Type requis
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Statut -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Statut</mat-label>
+        <mat-select formControlName="statut" required>
+          <mat-option value="planifie">
+            <mat-icon>schedule</mat-icon>
+            Planifié
+          </mat-option>
+          <mat-option value="termine">
+            <mat-icon>check_circle</mat-icon>
+            Terminé
+          </mat-option>
+          <mat-option value="annule">
+            <mat-icon>cancel</mat-icon>
+            Annulé
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>info</mat-icon>
+        <mat-error *ngIf="editForm.get('statut')?.hasError('required')">
+          Statut requis
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Notes -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Notes</mat-label>
+        <textarea matInput formControlName="notes" rows="4"
+                  placeholder="Informations complémentaires..."></textarea>
+        <mat-icon matPrefix>notes</mat-icon>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()" [disabled]="loading">
+      <mat-icon>close</mat-icon>
+      Annuler
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()"
+            [disabled]="!editForm.valid || loading || loadingData">
+      <mat-spinner diameter="20" *ngIf="loading" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+      <mat-icon *ngIf="!loading">save</mat-icon>
+      {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,272 @@
+.rdv-list-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0;
+  color: #333;
+}
+
+.title-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: #3f51b5;
+}
+
+/* Filtres */
+.filters-card {
+  margin-bottom: 24px;
+}
+
+.filters-container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.results-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-weight: 500;
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+/* Table Desktop */
+.table-card {
+  margin-bottom: 24px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.rdv-table {
+  width: 100%;
+}
+
+.rdv-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.rdv-row:hover {
+  background-color: #f5f5f5;
+}
+
+.date-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-primary {
+  font-weight: 500;
+  color: #333;
+}
+
+.date-secondary {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.medecin-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.medecin-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.medecin-specialite {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.cell-icon {
+  color: #999;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Chips */
+.type-chip {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+
+.chip-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.statut-planifie {
+  background-color: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+.statut-termine {
+  background-color: #e8f5e9 !important;
+  color: #388e3c !important;
+}
+
+.statut-annule {
+  background-color: #ffebee !important;
+  color: #d32f2f !important;
+}
+
+/* Mobile Cards */
+.mobile-only {
+  display: none;
+}
+
+.rdv-card {
+  margin-bottom: 16px;
+}
+
+.rdv-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.rdv-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #666;
+}
+
+.rdv-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.info-row mat-icon {
+  color: #999;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.rdv-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* No data */
+.no-data-card {
+  margin-top: 32px;
+}
+
+.no-data-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+.no-data-container h3 {
+  margin: 0 0 8px 0;
+  color: #666;
+}
+
+.no-data-container p {
+  color: #999;
+  margin: 0 0 24px 0;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-field {
+    width: 100%;
+  }
+
+  .results-count {
+    justify-content: center;
+  }
+}

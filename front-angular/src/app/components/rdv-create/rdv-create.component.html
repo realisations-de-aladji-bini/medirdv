@@ -1,0 +1,129 @@
+<div class="create-container">
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon class="title-icon">add_circle</mat-icon>
+      Nouveau rendez-vous
+    </h1>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="rdvForm" (ngSubmit)="onSubmit()">
+
+        <!-- Patient -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Patient</mat-label>
+          <mat-select formControlName="patient_id" required>
+            <mat-option *ngFor="let patient of patients" [value]="patient.id">
+              {{ patient.prenom }} {{ patient.nom }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="rdvForm.get('patient_id')?.hasError('required')">
+            Veuillez sélectionner un patient
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Médecin -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Médecin</mat-label>
+          <mat-select formControlName="medecin_id" required>
+            <mat-option *ngFor="let medecin of medecins" [value]="medecin.id">
+              Dr {{ medecin.nom }} - {{ medecin.specialite }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>medical_services</mat-icon>
+          <mat-error *ngIf="rdvForm.get('medecin_id')?.hasError('required')">
+            Veuillez sélectionner un médecin
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Date et Heure -->
+        <div class="date-time-row">
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>Date (mm/jj/AAAA)</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date"
+                   [min]="minDate" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="rdvForm.get('date')?.hasError('required')">
+              Date requise
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="time-field">
+            <mat-label>Heure (HH:MM)</mat-label>
+            <input matInput formControlName="heure" placeholder="14:30" required>
+            <mat-icon matPrefix>schedule</mat-icon>
+            <mat-error *ngIf="rdvForm.get('heure')?.hasError('required')">
+              Heure requise
+            </mat-error>
+            <mat-error *ngIf="rdvForm.get('heure')?.hasError('pattern')">
+              Format: HH:MM (ex: 14:30)
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Type de visite -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Type de visite</mat-label>
+          <mat-select formControlName="type_visite" required>
+            <mat-option value="consultation">
+              <mat-icon>medical_services</mat-icon>
+              Consultation
+            </mat-option>
+            <mat-option value="prevention">
+              <mat-icon>health_and_safety</mat-icon>
+              Prévention
+            </mat-option>
+            <mat-option value="suivi">
+              <mat-icon>assignment</mat-icon>
+              Suivi
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>category</mat-icon>
+          <mat-error *ngIf="rdvForm.get('type_visite')?.hasError('required')">
+            Type de visite requis
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Notes -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notes (optionnel)</mat-label>
+          <textarea matInput formControlName="notes" rows="4"
+                    placeholder="Informations complémentaires..."></textarea>
+          <mat-icon matPrefix>notes</mat-icon>
+        </mat-form-field>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()" [disabled]="loading">
+            <mat-icon>close</mat-icon>
+            Annuler
+          </button>
+          <button mat-raised-button color="primary" type="submit"
+                  [disabled]="!rdvForm.valid || loading">
+            <mat-icon>save</mat-icon>
+            {{ loading ? 'Création...' : 'Créer le rendez-vous' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Info card -->
+  <mat-card class="info-card">
+    <mat-card-content>
+      <div class="info-header">
+        <mat-icon color="primary">info</mat-icon>
+        <h3>Informations</h3>
+      </div>
+      <ul class="info-list">
+        <li>Tous les champs marqués d'un * sont obligatoires</li>
+        <li>L'heure doit être au format 24h (ex: 14:30)</li>
+        <li>Le rendez-vous sera créé avec le statut "Planifié"</li>
+        <li>Vous pourrez modifier ces informations ultérieurement</li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>
